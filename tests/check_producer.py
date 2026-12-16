@@ -19,7 +19,7 @@ def validate(workflow):
     assert not service_inputs.get("repository"), "Service must be the evaluated repository"
     assert not service_inputs.get("ref"), "Service must use the evaluated event revision"
     assert platform_inputs.get("path") == ".scorecards-platform", "Platform must be outside service"
-    assert platform_inputs.get("repository") == "feddericovonwernich/scorecards", "Wrong suite repository"
+    assert platform_inputs.get("repository") == "fvw-scorecards/scorecards", "Wrong suite repository"
     assert not platform_inputs.get("ref"), "Resolve the final central default-branch revision at run time"
     assert platform_inputs.get("persist-credentials") is False, "Do not persist catalog credentials"
     token = "${{ secrets.SCORECARDS_CATALOG_TOKEN }}"
@@ -35,7 +35,7 @@ def validate(workflow):
         assert not step.get("continue-on-error"), "Producer failures must fail the workflow"
     assert action.get("with") == {
         "github-token": token,
-        "scorecards-repo": "feddericovonwernich/scorecards",
+        "scorecards-repo": "fvw-scorecards/scorecards",
         "scorecards-branch": "catalog",
         "service-workspace": "${{ github.workspace }}/service",
     }, "Producer inputs must evaluate the service and publish to the central catalog"
